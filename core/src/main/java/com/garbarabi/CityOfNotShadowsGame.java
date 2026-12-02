@@ -7,14 +7,16 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.garbarabi.i18n.Localization;
 import com.garbarabi.screens.GameScreen;
+import com.garbarabi.ui.ExitPrompt;
 import com.garbarabi.ui.PixelFont;
 
-/** Punto de entrada común de la aplicación: crea los recursos compartidos y maneja la pantalla completa. */
+/** Punto de entrada común de la aplicación: crea los recursos compartidos y maneja la pantalla completa y la salida. */
 public class CityOfNotShadowsGame extends Game {
     public SpriteBatch batch;   // único batch de dibujo, compartido por todas las pantallas
     public Assets assets;       // mapas y texturas
     public BitmapFont font;     // fuente pixelada de la interfaz
     public Localization text;   // textos en el idioma elegido
+    private ExitPrompt exitPrompt;  // salida manteniendo Esc
 
     @Override
     public void create() {
@@ -24,16 +26,25 @@ public class CityOfNotShadowsGame extends Game {
         assets.finishLoading();   // carga bloqueante; mapa pequeño. Pantalla de carga más adelante.
         font = PixelFont.create();
         text = new Localization(GameConfig.LANGUAGE);
+        exitPrompt = new ExitPrompt(font);
         setScreen(new GameScreen(this));
     }
 
-    /** F4 se revisa aquí, fuera de las pantallas, para que funcione en cualquier estado del juego. */
+    /** F4 y Esc se revisan aquí, fuera de las pantallas, para que funcionen en cualquier estado del juego. */
     @Override
     public void render() {
         if (Gdx.input.isKeyJustPressed(Input.Keys.F4)) {
             toggleFullscreen();
         }
         super.render();
+        exitPrompt.update(Math.min(Gdx.graphics.getDeltaTime(), 1f / 30f));  // un tirón no adelanta la salida
+        exitPrompt.draw(batch);
+    }
+
+    @Override
+    public void resize(int width, int height) {
+        super.resize(width, height);
+        exitPrompt.resize(width, height);
     }
 
     /** Alterna entre pantalla completa y ventana de tamaño fijo. */
