@@ -16,6 +16,7 @@ import com.garbarabi.entities.PlayerProfile;
 import com.garbarabi.i18n.Localization;
 import com.garbarabi.input.PlayerInput;
 import com.garbarabi.ui.DialogueBox;
+import com.garbarabi.ui.IrisTransition;
 import com.garbarabi.ui.PlayerMenu;
 import com.garbarabi.world.CollisionSystem;
 import com.garbarabi.world.GameMap;
@@ -42,6 +43,8 @@ public class GameScreen extends ScreenAdapter {
     private final PlayerProfile profile = new PlayerProfile();
     private final DialogueBox dialogue;
     private final PlayerMenu menu;
+    private final IrisTransition iris = new IrisTransition();
+    private WorldObjects.Teleport pendingTeleport;  // teletransporte en curso mientras el iris se cierra
     private boolean intro = true;  // pantalla negra con el diálogo inicial; el mundo aparece al terminar
     private final Vector2 noMovement = new Vector2();  // movimiento nulo, usado mientras hay interfaz abierta
 
@@ -77,8 +80,13 @@ public class GameScreen extends ScreenAdapter {
     public void render(float delta) {
         float dt = Math.min(delta, MAX_DELTA);
         Vector2 movement = noMovement;
+        iris.update(dt);
+        if (iris.isFinished()) finishIrisPhase();
+
         // Mientras hay diálogo o menú abierto, el jugador no se mueve.
-        if (dialogue.isActive()) {
+        if (iris.isActive()) {
+            input.readMovement();  // solo para que se actualicen las teclas ignoradas; el jugador no se mueve
+        } else if (dialogue.isActive()) {
             dialogue.update(dt, input);
             if (intro && !dialogue.isActive()) intro = false;  // fin del diálogo inicial: aparece el mundo
         } else if (menu.isOpen()) {
@@ -92,9 +100,11 @@ public class GameScreen extends ScreenAdapter {
         }
         player.update(dt, movement, collisions, gameMap.getWidthTiles(), gameMap.getHeightTiles());
 
-        WorldObjects.Teleport teleport = intro ? null : world.findTeleport(player.getHitbox());
+        WorldObjects.Teleport teleport = (intro || iris.isActive()) ? null : world.findTeleport(player.getHitbox());
         if (teleport != null) {
-            player.placeAt(teleport.destination.x, teleport.destination.y);
+            pendingTeleport = teleport;
+            if (teleport.stopPlayer) input.ignoreHeldMovement();
+            iris.close();
         }
 
         // Cámara fija sobre el jugador. El seguimiento suave llega en la Fase 2.
@@ -119,7 +129,19 @@ public class GameScreen extends ScreenAdapter {
         batch.begin();
         menu.draw(batch);
         dialogue.draw(batch);
+        iris.draw(batch);
         batch.end();
+    }
+
+    /** Fin de una fase del iris: al cerrarse se mueve al jugador y se abre; al abrirse se devuelve el control. */
+    private void finishIrisPhase() {
+        if (iris.getPhase() == IrisTransition.Phase.CLOSING) {
+            player.placeAt(pendingTeleport.destination.x, pendingTeleport.destination.y);
+            pendingTeleport = null;
+            iris.open();
+        } else {
+            iris.reset();
+        }
     }
 
     /** Si el jugador mira un objeto interactuable y lo toca, abre su diálogo. Devuelve true si lo hizo. */
@@ -140,6 +162,7 @@ public class GameScreen extends ScreenAdapter {
 
     @Override
     public void dispose() {
+        iris.dispose();
         gameMap.dispose();
     }
 }

@@ -503,11 +503,13 @@
   </object>
   <object id="40" name="tp_to_pasillo" type="tp" x="153.5" y="264.25" width="46" height="20">
    <properties>
+    <property name="stop_player" type="bool" value="true"/>
     <property name="tp_to" type="object" value="48"/>
    </properties>
   </object>
   <object id="45" name="tp_to_my_room" type="tp" x="398.333" y="171.667" width="43.3333" height="58">
    <properties>
+    <property name="stop_player" type="bool" value="true"/>
     <property name="tp_to" type="object" value="32"/>
    </properties>
   </object>
@@ -536,6 +538,7 @@
    <properties>
     <property name="autoAdvance" type="bool" value="true"/>
     <property name="collides" type="bool" value="true"/>
+    <property name="repeatLast" type="bool" value="true"/>
    </properties>
   </object>
   <object id="35" name="table" type="Interactuable" x="95.0073" y="134.659" width="50.2083" height="25">
@@ -551,7 +554,7 @@
     <property name="collides" type="bool" value="true"/>
    </properties>
   </object>
-  <object id="37" name="wall" type="Interactuable" x="170.419" y="98.1875" width="35.4116" height="47.4375">
+  <object id="37" name="wall" type="Interactuable" x="170.752" y="98.1875" width="35.4116" height="47.4375">
    <properties>
     <property name="autoAdvance" type="bool" value="false"/>
     <property name="collides" type="bool" value="true"/>

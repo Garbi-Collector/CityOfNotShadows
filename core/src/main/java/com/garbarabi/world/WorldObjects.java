@@ -63,8 +63,10 @@ public class WorldObjects {
         public final String name;
         public final Rectangle area;
         public final Vector2 destination;  // punto de aparición, en tiles
+        public final boolean stopPlayer;   // true: al llegar se ignoran las teclas que seguían apretadas
 
-        Teleport(String name, Rectangle area, Vector2 destination) {
+        Teleport(String name, Rectangle area, Vector2 destination, boolean stopPlayer) {
+            this.stopPlayer = stopPlayer;
             this.name = name;
             this.area = area;
             this.destination = destination;
@@ -111,7 +113,7 @@ public class WorldObjects {
             if (destination == null) {
                 throw new IllegalStateException("El tp '" + object.getName() + "' no apunta a un spawn válido (tp_to=" + target + ")");
             }
-            teleports.add(new Teleport(object.getName(), toTiles(object, unitsPerPixel), destination));
+            teleports.add(new Teleport(object.getName(), toTiles(object, unitsPerPixel), destination, booleanProperty(object, "stop_player", false)));
         }
     }
 
