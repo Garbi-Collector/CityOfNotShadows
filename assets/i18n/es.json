@@ -21,10 +21,27 @@
   "mood.BLUSHING.name": "SONROJADO",
   "mood.BLUSHING.description": "Kai está completamente rojo, vaya uno a saber porque... o por quien",
 
-zxzx  "dialogue.intro": [
-    "Diálogo de prueba 1. Este es el primer comentario de la escena inicial.",
-    "Diálogo de prueba 2. Aquí va otro comentario para probar el avance con Z.",
-    "Diálogo de prueba 3. Último comentario de prueba antes de la secuencia.",
-    "Secuencia de Fibonacci (20 iteraciones): 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765.1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765.1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765.1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765.1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765.1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765.1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765.1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765.1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765.1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765.1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765.1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765.1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765.1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765.1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765.1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765.1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765.1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765."
-  ]
+  "dialogue.intro": [
+    "Podrias jurar que cada paso se hace mas dificil que el anterior.",
+    "Pies mojados.",
+    "Has estado tanto tiempo en este mundo que ya ni recuerdas desde cuando.",
+    "Existio un cuando . . . ?.",
+    "Llego a tu cintura.",
+    "Pero solo sabes que hace poco estas conciente.",
+    "Mientras mas avanzas mas perdido te sientes.",
+    "Aun te sientes?.",
+    "Llego a tu cuello",
+    "Recuerdas una vieja historia.",
+    "Ancianos y jovenes magos. . . \n Derrotados y pobres no magos \n Victorosos y vencidos",
+    "L  L  E  G  A    A    T  A  P  A  R    T  U    V  O  Z",
+    "D  E  S  P  I    E      R        T  .     .      .     .      .      ."
+  ],
+
+  "interact.armario": ["Mi armario. Dentro hay ropa que huele a guardado.", "Por que hay una cascara de mandarina aqui???", "Decides hacer como que no viste nada"],
+  "interact.table": ["Una mesa pequeña, con apenas lo justo encima.", "miras la computadora, no se siente que quiera ser usada hoy.", "parece que planeas respetar su voluntad"],
+  "interact.bed": [
+    "Mi cama. Todavía está tibia.",
+    "Dormir un rato más suena tentador, pero hoy no hay tiempo para eso. Además, últimamente los sueños se sienten demasiado reales como para querer volver a ellos."
+  ],
+  "interact.wall": ["Solo una pared. Nada interesante.", "parece que te interesan mucho las paredes", "acaso es un nuevo gusto adquirido?", "decides no pensar al respecto", ". . ."]
 }

@@ -23,6 +23,7 @@ public class Player {
     private final EnumMap<Direction, Animation<TextureRegion>> walkAnimations = new EnumMap<>(Direction.class);
     private final Vector2 position = new Vector2();
     private final Rectangle hitbox = new Rectangle();  // reutilizado para no crear objetos en cada frame
+    private final Rectangle probe = new Rectangle();   // área de interacción, también reutilizada
     private final float widthTiles;
     private final float heightTiles;
 
@@ -69,6 +70,28 @@ public class Player {
 
     public void draw(Batch batch) {
         batch.draw(getCurrentFrame(), position.x, position.y, widthTiles, heightTiles);
+    }
+
+    /** Coloca al jugador con los pies (centro inferior del sprite) en el punto indicado, en tiles. */
+    public void placeAt(float feetX, float feetY) {
+        position.set(feetX - widthTiles / 2f, feetY);
+    }
+
+    /** Hitbox de los pies en la posición actual. */
+    public Rectangle getHitbox() {
+        return hitboxAt(position.x, position.y);
+    }
+
+    /** Hitbox de los pies desplazada reach tiles hacia donde mira: lo que el jugador "toca" al interactuar. */
+    public Rectangle getInteractionArea(float reach) {
+        probe.set(getHitbox());
+        switch (facing) {
+            case UP:    probe.y += reach; break;
+            case DOWN:  probe.y -= reach; break;
+            case LEFT:  probe.x -= reach; break;
+            case RIGHT: probe.x += reach; break;
+        }
+        return probe;
     }
 
     public float getCenterX() {

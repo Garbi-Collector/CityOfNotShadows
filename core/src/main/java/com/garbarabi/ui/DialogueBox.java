@@ -35,6 +35,7 @@ public class DialogueBox {
 
     /** Abre el cuadro con una lista de comentarios; cada uno se muestra en orden al avanzar con Z. */
     public void open(String[] comments) {
+        if (comments.length == 0) return;  // nada que mostrar
         entries = comments;
         entryIndex = 0;
         text.setText(entries[0]);

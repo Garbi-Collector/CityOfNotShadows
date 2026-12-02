@@ -13,19 +13,26 @@ import com.garbarabi.CityOfNotShadowsGame;
 import com.garbarabi.GameConfig;
 import com.garbarabi.entities.Player;
 import com.garbarabi.entities.PlayerProfile;
+import com.garbarabi.i18n.Localization;
 import com.garbarabi.input.PlayerInput;
 import com.garbarabi.ui.DialogueBox;
 import com.garbarabi.ui.PlayerMenu;
 import com.garbarabi.world.CollisionSystem;
 import com.garbarabi.world.GameMap;
+import com.garbarabi.world.WorldObjects;
 
 /** Pantalla principal: mapa, jugador, diálogo inicial y menú del personaje. */
 public class GameScreen extends ScreenAdapter {
     private static final float MAX_DELTA = 1f / 30f; // evita saltos grandes tras pausas o arrastres de ventana
 
+    private static final String START_SPAWN = "spawn_inicio_juego";
+    private static final float INTERACT_REACH = 0.2f;  // tiles que "alcanza" el jugador hacia donde mira
+
     private final SpriteBatch batch;
     private final GameMap gameMap;
     private final CollisionSystem collisions;
+    private final WorldObjects world;
+    private final Localization text;
     private final Player player;
     private final PlayerInput input = new PlayerInput();
     private final OrthographicCamera camera = new OrthographicCamera();  // sigue al jugador, en unidades de tile
@@ -35,6 +42,7 @@ public class GameScreen extends ScreenAdapter {
     private final PlayerProfile profile = new PlayerProfile();
     private final DialogueBox dialogue;
     private final PlayerMenu menu;
+    private boolean intro = true;  // pantalla negra con el diálogo inicial; el mundo aparece al terminar
     private final Vector2 noMovement = new Vector2();  // movimiento nulo, usado mientras hay interfaz abierta
 
     public GameScreen(CityOfNotShadowsGame game) {
@@ -45,8 +53,11 @@ public class GameScreen extends ScreenAdapter {
         float unitsPerPixel = 1f / gameMap.getTileSizePx();
 
         this.collisions = new CollisionSystem(map, unitsPerPixel);
-        // Aparición sobre un tile floor_wood (columna 43, fila 67 en Tiled), alejado de los sólidos.
-        this.player = new Player(game.assets, 43f, 12f, unitsPerPixel);
+        this.world = new WorldObjects(map, unitsPerPixel);
+        this.text = game.text;
+        Vector2 start = world.getSpawn(START_SPAWN);
+        this.player = new Player(game.assets, 0f, 0f, unitsPerPixel);
+        player.placeAt(start.x, start.y);
 
         // Viewport en unidades de tile: 320x240 px -> 20x15 tiles con tile de 16.
         float tile = gameMap.getTileSizePx();
@@ -69,14 +80,22 @@ public class GameScreen extends ScreenAdapter {
         // Mientras hay diálogo o menú abierto, el jugador no se mueve.
         if (dialogue.isActive()) {
             dialogue.update(dt, input);
+            if (intro && !dialogue.isActive()) intro = false;  // fin del diálogo inicial: aparece el mundo
         } else if (menu.isOpen()) {
             menu.update(dt, input);
         } else if (input.isMenuPressed()) {
             menu.open();
+        } else if (input.isConfirmPressed() && tryInteract()) {
+            // el diálogo del objeto ya quedó abierto
         } else {
             movement = input.readMovement();
         }
         player.update(dt, movement, collisions, gameMap.getWidthTiles(), gameMap.getHeightTiles());
+
+        WorldObjects.Teleport teleport = intro ? null : world.findTeleport(player.getHitbox());
+        if (teleport != null) {
+            player.placeAt(teleport.destination.x, teleport.destination.y);
+        }
 
         // Cámara fija sobre el jugador. El seguimiento suave llega en la Fase 2.
         camera.position.set(player.getCenterX(), player.getCenterY(), 0f);
@@ -84,13 +103,15 @@ public class GameScreen extends ScreenAdapter {
         Gdx.gl.glClearColor(0f, 0f, 0f, 1f);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
-        viewport.apply();
-        camera.update();
-        gameMap.render(camera);
+        if (!intro) {
+            viewport.apply();
+            camera.update();
+            gameMap.render(camera);
 
-        batch.begin();
-        player.draw(batch);
-        batch.end();
+            batch.begin();
+            player.draw(batch);
+            batch.end();
+        }
 
         // La interfaz se dibuja después, con su propia cámara, para que quede por encima del mapa.
         uiViewport.apply(true);
@@ -99,6 +120,16 @@ public class GameScreen extends ScreenAdapter {
         menu.draw(batch);
         dialogue.draw(batch);
         batch.end();
+    }
+
+    /** Si el jugador mira un objeto interactuable y lo toca, abre su diálogo. Devuelve true si lo hizo. */
+    private boolean tryInteract() {
+        WorldObjects.Interactable target = world.findInteractable(player.getInteractionArea(INTERACT_REACH));
+        if (target == null) return false;
+        String key = "interact." + target.name;
+        String[] lines = text.getArray(key);
+        dialogue.open(lines.length > 0 ? target.nextDialogue(lines) : new String[] {key});  // clave visible si falta el texto
+        return true;
     }
 
     @Override

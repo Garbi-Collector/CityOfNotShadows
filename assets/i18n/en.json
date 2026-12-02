@@ -22,9 +22,26 @@
   "mood.BLUSHING.description": "Kai is completely red, no one knows why... or for whom",
 
   "dialogue.intro": [
-    "Test dialogue 1. This is the first comment of the opening scene.",
-    "Test dialogue 2. Here is another comment to test advancing with Z.",
-    "Test dialogue 3. Last test comment before the sequence.",
-    "Fibonacci sequence (20 iterations): 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765."
-  ]
+    "you could swear every step gets harder than the last.",
+    "wet feet.",
+    "you have been in this world for so long you no longer remember since when.",
+    "was there ever a when . . . ?.",
+    "it reaches your waist.",
+    "but all you know is that you have only been conscious for a short while.",
+    "the further you go, the more lost you feel.",
+    "do you still feel . . . ?.",
+    "it reaches your neck",
+    "you remember an old story.",
+    "Old and young wizards. . . \n Defeated and poor non-wizards \n Victorious and vanquished",
+    "R  E  A  C  H    F  O  R    Y  O  U  R    V  O  I  C  E",
+    "W  A  K  E    U  P  .     .      .     .      .      ."
+  ],
+
+  "interact.armario": ["My wardrobe. The clothes inside smell like storage.", "Why is there a tangerine peel in here???", "You decide to pretend you didn't see anything."],
+  "interact.table": ["A small table, with barely anything on it.", "you look at the computer, it does not feel like it wants to be used today.", "it seems you plan to respect its will"],
+  "interact.bed": [
+    "My bed. It is still warm.",
+    "Sleeping a little longer sounds tempting, but there is no time today. Besides, lately my dreams feel too real to want to go back to them."
+  ],
+  "interact.wall": ["Just a wall. Nothing interesting.", "it seems you are really interested in walls", "is this a newly acquired taste?", "you decide not to think about it", ". . ."]
 }

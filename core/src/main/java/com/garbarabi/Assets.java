@@ -11,7 +11,7 @@ import com.garbarabi.entities.Direction;
 /** Carga y entrega los recursos del juego (mapas y texturas) a través de un AssetManager. */
 public class Assets implements AutoCloseable {
     // Rutas relativas a assets/. Cambiar aquí si se mueve un archivo.
-    public static final String MAP_TEST = "tiled/mapa_prueba.tmx";
+    public static final String MAP_TEST = "tiled/my_house.tmx";
     public static final String UI_BOX = "tiled/UI_Text_Box.tmx";
 
     // Fotogramas de cada dirección del jugador: quieto y los dos pasos de caminata.
