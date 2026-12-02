@@ -13,7 +13,7 @@ import java.util.EnumMap;
 
 /** Posición en tiles (1 unidad = 1 tile). El origen es la esquina inferior izquierda del sprite. */
 public class Player {
-    private static final float WALK_SPEED = 3.75f;     // tiles/s, equivale a 60 px/s con tiles de 16 px
+    private static final float WALK_SPEED = 4.75f;     // tiles/s, equivale a 60 px/s con tiles de 16 px
     private static final float FRAME_DURATION = 0.15f; // s por fotograma de caminata
     private static final float HITBOX_WIDTH = 0.5f;    // tiles, centrada en los pies
     private static final float HITBOX_HEIGHT = 0.25f;  // tiles, solo la franja de los pies
