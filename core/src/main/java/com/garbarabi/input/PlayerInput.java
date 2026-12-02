@@ -19,10 +19,10 @@ public final class PlayerInput {
             if (!pressed) ignored[i] = false;  // al soltarla, la tecla vuelve a funcionar
             if (!pressed || ignored[i]) continue;
             switch (MOVE_KEYS[i]) {
-                case Input.Keys.LEFT:  movement.x -= 1f; break;
-                case Input.Keys.RIGHT: movement.x += 1f; break;
-                case Input.Keys.DOWN:  movement.y -= 1f; break;
-                default:               movement.y += 1f; break;
+                case Input.Keys.LEFT:  movement.x -= 1.5f; break;
+                case Input.Keys.RIGHT: movement.x += 1.5f; break;
+                case Input.Keys.DOWN:  movement.y -= 1.5f; break;
+                default:               movement.y += 1.5f; break;
             }
         }
         return movement.nor();
